@@ -133,18 +133,37 @@ const ENTRIES = [
       "Una variable externa interceptó al receptáculo fugitivo en las ruinas. Un desconocido marcado por cicatrices se cruzó en su camino mientras ella lloraba vestida de blanco.",
       "La chica le lanzó una pregunta directa: qué haría si supiera con certeza que el mundo sería un lugar mejor sin su existencia. El extraño, alguien que ya fue borrado antes y sobrevivió convertido en nada, le respondió que todos nacen con una felicidad prometida y que huiría adonde fuera aceptado antes que renunciar a vivir."
     ]
+  },
+  {
+    id: 16,
+    header: "Día ██: Rechazo",
+    author: "Lea",
+    paragraphs: [
+      "Seguí el rastro de Aurea hasta las ruinas esperando sacarla de ahí antes de que los perros de arriba notaran su fuga. Llegué justo cuando intentaba transferirle su propia vitalidad a ese desconocido lleno de cicatrices para curarlo.",
+      "Fue un desastre. El cuerpo del tipo rechazó su luz con un chispazo violento DETERMINACIÓN que le devolvió toda la energía directo al pecho y la tiró contra el suelo frío. Estaba a punto de saltar desde las sombras para recogerla, pero alguien más se me adelantó."
+    ]
+  },
+  {
+    id: 17,
+    header: "Día ██: Espada de luz",
+    author: "Lea",
+    paragraphs: [
+      "Arion irrumpió en las ruinas apenas unos segundos después. La puso a dormir para que dejara de hacerse daño y se plantó frente al desconocido.",
+      "Cruzaron acero bajo las estrellas hasta que Arion invocó su espada larga de luz, pero una autoridad oscura en el brazo del extraño se la tragó entera. Me mantuve oculto sin intervenir; si los de arriba se enteran de esta interferencia, se acabó la tregua."
+    ]
   }
 ];
 
 const TOTAL_ENTRIES = ENTRIES.length;
 const STORAGE_KEY = "archive:selected-entry";
 const LEGACY_KEYS = ["arion:last-day", "arion:muted", "arion:haunted", "archive:author-filter"];
-const RICH_TOKEN_PATTERN = /\b(Lea|Arion|Aurea)\b|datos corruptos|█{2,}/g;
+const RICH_TOKEN_PATTERN = /\b(Lea|Arion|Aurea)\b|datos corruptos|\bDETERMINACIÓN\b|█{2,}/g;
 const NAME_CLASS_MAP = {
   Lea: "name-lea",
   Arion: "name-arion",
   Aurea: "name-aurea"
 };
+const EXTRA_GLITCH_TOKENS = new Set(["DETERMINACIÓN"]);
 
 const dbPathEl = document.getElementById("dbPath");
 const progressFillEl = document.getElementById("progressFill");
@@ -216,7 +235,7 @@ function buildRichFragment(text) {
     const tokenText = match[0];
     const span = document.createElement("span");
 
-    if (tokenText.startsWith("█")) {
+    if (tokenText.startsWith("█") || EXTRA_GLITCH_TOKENS.has(tokenText)) {
       span.className = "glitch-token";
       span.dataset.text = tokenText;
       glitchSeed = (glitchSeed + 1) % 19;
