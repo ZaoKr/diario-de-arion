@@ -4,113 +4,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diario de Arion — Archivo Restringido</title>
-  <meta name="description" content="Diario de Arion: 101 días de registros sellados, fragmentos corruptos y una memoria que se deshace en el abismo.">
-  <meta name="theme-color" content="#0b090f">
+  <title>db://registros/01 — Acceso restringido</title>
+  <meta name="description" content="Volcado interno de registros.">
+  <meta name="theme-color" content="#040406">
   <meta name="color-scheme" content="dark">
-  <meta property="og:title" content="Diario de Arion">
-  <meta property="og:description" content="101 días de registros sellados, fragmentos corruptos y una memoria que se deshace en el abismo.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_ES">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b090f'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%23d9b54c' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%238c6f1f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='bold' fill='%23f5d98c' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23040406'/%3E%3Crect x='8' y='8' width='48' height='48' fill='none' stroke='%23232938' stroke-width='2'/%3E%3Crect x='18' y='28' width='28' height='8' fill='%23E11D48'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=IM+Fell+English:ital@0;1&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-  <div class="bg-veil"></div>
-  <div class="org-corners" aria-hidden="true">
-    <span class="corner c-tl"></span>
-    <span class="corner c-tr"></span>
-    <span class="corner c-bl"></span>
-    <span class="corner c-br"></span>
-  </div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="title-wrap">
-      <h1 class="site-title">Diario de Arion</h1>
-      <p class="site-subtitle">Registros de Arion · 101 Días</p>
-    </div>
-  </header>
-
-  <main class="diary-shell">
-    <section class="diary-panel">
-      <div class="panel-header">
-        <div class="day-info">
-          <span class="day-label">Día</span>
-          <span class="day-number" id="dayNumber">1</span>
-          <span class="day-total" id="dayTotal">/ 101</span>
-          <span class="entry-title" id="entryTitle">Entrada 1 — El 'Nacimiento'</span>
-        </div>
-        <div class="panel-accent" aria-hidden="true"></div>
+  <main class="db-viewport">
+    <article class="db-frame" id="recordFrame" aria-live="polite">
+      <div class="db-top-strip">
+        <span class="db-path" id="dbPath">db://registros/01</span>
+        <span class="db-warning">ACCESO INTERNO · NO DISTRIBUIR</span>
       </div>
 
-      <div class="ornament" aria-hidden="true">
-        <span class="ornament-line"></span>
-        <span class="ornament-glyph">❦</span>
-        <span class="ornament-line"></span>
+      <div class="db-progress-line" aria-hidden="true">
+        <div class="db-progress-fill" id="progressFill"></div>
       </div>
 
-      <article class="entry-body" id="entryBody" aria-live="polite">
-        <p id="entryText" class="entry-text"></p>
-      </article>
-
-      <div class="progress" id="progress" aria-hidden="true">
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-          <div class="progress-marks" id="progressMarks"></div>
-        </div>
-      </div>
-
-      <nav class="nav-bar" aria-label="Navegación del diario">
-        <div class="nav-side">
-          <button class="nav-jump" id="btnJumpPrev" type="button" aria-label="Entrada anterior con registro"
-            title="Entrada anterior con registro" disabled>«</button>
-          <button class="nav-btn" id="btnPrev" type="button" aria-label="Día anterior">
-            <span class="btn-glyph">‹</span>
-            <span class="btn-label">Anterior</span>
-          </button>
+      <header class="db-record-head">
+        <div class="db-row-meta">
+          <span class="db-row-key">reg_id:</span>
+          <span class="db-row-val" id="recordIndex">01/15</span>
+          <span class="db-row-sep" aria-hidden="true">|</span>
+          <span class="db-row-flag" id="recordFlag">[RESTRINGIDO]</span>
         </div>
 
-        <div class="day-selector-wrap" id="daySelectorWrap">
-          <span class="selector-label" id="selectorLabel">Ir al Día</span>
-          <button class="day-select" id="daySelectBtn" type="button" aria-haspopup="listbox" aria-expanded="false"
-            aria-labelledby="selectorLabel">
-            <span class="day-select-value" id="daySelectValue">Día 1</span>
-            <span class="day-select-chevron" aria-hidden="true"></span>
-          </button>
-          <ul class="day-menu" id="dayMenu" role="listbox" tabindex="-1" aria-labelledby="selectorLabel" hidden></ul>
-        </div>
+        <h1 class="db-title" id="recordHeading"></h1>
 
-        <div class="nav-side">
-          <button class="nav-btn" id="btnNext" type="button" aria-label="Día siguiente">
-            <span class="btn-label">Siguiente</span>
-            <span class="btn-glyph">›</span>
-          </button>
-          <button class="nav-jump" id="btnJumpNext" type="button" aria-label="Entrada siguiente con registro"
-            title="Entrada siguiente con registro" disabled>»</button>
-        </div>
+        <p class="db-author-line">
+          <span class="db-author-key">Autor: </span><span class="db-author-val" id="recordAuthor"></span>
+        </p>
+      </header>
+
+      <section class="db-record-body" id="recordBody" aria-label="Contenido del registro"></section>
+
+      <nav class="db-nav" aria-label="Navegación de registros">
+        <button class="db-btn" id="btnPrev" type="button" aria-label="Registro anterior">
+          <span aria-hidden="true">←</span>
+          <span>Anterior</span>
+        </button>
+
+        <span class="db-counter" id="footerCounter">01 / 15</span>
+
+        <button class="db-btn" id="btnNext" type="button" aria-label="Registro siguiente">
+          <span>Siguiente</span>
+          <span aria-hidden="true">→</span>
+        </button>
       </nav>
-
-      <p class="secret-line" id="secretLine" role="status" hidden></p>
-    </section>
+    </article>
   </main>
-
-  <footer class="site-footer">
-    <small><button class="red-corrupt footer-secret" id="btnFooterSecret" type="button" data-text="[REGISTRO ELIMINADO]">[REGISTRO ELIMINADO]</button> · Archivo Restringido</small>
-    <button class="sound-toggle" id="btnSound" type="button" aria-pressed="true">♪ Sonido: activado</button>
-  </footer>
-
-  <audio id="ambient" src="audio/mensaje.mp3" preload="auto" loop></audio>
-  <div class="transmission" id="transmission" role="dialog" aria-modal="true" aria-label="Transmisión entrante" hidden>
-    <div class="transmission-box">
-      <p class="transmission-tag">◈ Transmisión · Canal desconocido</p>
-      <p class="transmission-line" id="transmissionLine" aria-live="polite"></p>
-    </div>
-  </div>
-  <div class="corrupt-flash" id="corruptFlash" aria-hidden="true"></div>
 
   <script src="script.js" defer></script>
 </body>
